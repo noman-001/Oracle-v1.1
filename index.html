@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Oracle</title>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/main.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <h2 class="logo-text">Oracle v1.1(by Noman)</h2>
+            
+            <div class="input-group">
+                <select id="day-select">
+                    <option>Monday</option><option>Tuesday</option>
+                    <option>Wednesday</option><option>Thursday</option>
+                    <option>Friday</option>
+                </select>
+                <input type="text" id="subject-input" placeholder="Subject (e.g. DBMS)">
+                <button onclick="addSubjectToWeek()" class="btn-add">Add to Weekly Plan</button>
+            </div>
+
+            <div class="automator-section">
+                <label>Semester Range:</label>
+                <div class="date-row">
+                    <div class="date-field">
+                        <span>Start</span>
+                        <input type="date" id="semester-start">
+                    </div>
+                    <div class="date-field">
+                        <span>End</span>
+                        <input type="date" id="semester-end">
+                    </div>
+                </div>
+                <button onclick="runAdvancedAutomation()" class="btn-automate">Automate Semester</button>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-item">
+                    <span class="stat-label">Total Attendance</span>
+                    <span id="total-percent" class="stat-value">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div id="total-progress-bar" class="progress-bar"></div>
+                </div>
+                <p id="global-status-msg" class="status-text"></p>
+            </div>
+
+            <div class="insights-section">
+                <h3>Oracle Insights</h3>
+                <div id="oracle-stats">
+                    <p class="empty-msg">Add subjects to see your safety scores...</p>
+                </div>
+            </div>
+
+            <button onclick="resetAllData()" class="btn-reset">Reset All Data</button>
+        </aside>
+
+        <main class="calendar-card">
+            <div id="calendar"></div>
+        </main>
+    </div>
+
+    <div id="attendance-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="modal-date-title">Date</h3>
+            <div id="modal-subjects-list"></div>
+            <button onclick="closeModal()" class="btn-close">Done</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

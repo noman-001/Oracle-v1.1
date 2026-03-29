@@ -1,0 +1,221 @@
+/* 1. Global Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start; /* Ensures they start at the same top line */
+}
+
+/* 2. Equal Height Sidebar & Calendar */
+.sidebar, .calendar-card {
+    height: 85vh; /* Sets both to 85% of screen height */
+    overflow-y: auto;
+    border-radius: 1.25rem;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 1.5rem;
+}
+
+/* 3. Sidebar Specifics */
+.logo-text { color: #38bdf8; font-family: monospace; margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+.input-group, .automator-section, .insights-section, .stats-overview {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.automator-section, .insights-section {
+    border-top: 1px solid #334155;
+    padding-top: 1.2rem;
+}
+
+/* 4. Side-by-Side Dates */
+.date-row { display: flex; gap: 10px; }
+.date-field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.date-field span { font-size: 0.65rem; text-transform: uppercase; color: #94a3b8; }
+.date-field input { width: 100%; font-size: 0.75rem; }
+
+/* 5. Insight Card Fix (The Padding Request) */
+.insight-card {
+    background-color: #0f172a;
+    padding: 1rem 1rem 1rem 1.25rem; /* Extra 1.25rem on the left for breathing room */
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    /* The border-left will be applied by JS */
+}
+
+/* 6. Dashboard Progress Bar */
+.progress-container { width: 100%; height: 8px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.5s ease; }
+.stat-value { font-weight: 800; color: #38bdf8; }
+.status-text { font-size: 0.7rem; font-style: italic; text-align: center; color: #94a3b8; }
+
+/* 7. Inputs & Buttons */
+select, input { background-color: #0f172a; border: 1px solid #475569; color: white; padding: 0.6rem; border-radius: 0.5rem; outline: none; }
+select:focus, input:focus { border-color: #38bdf8; }
+
+.btn-add { background-color: #10b981; color: white; font-weight: bold; border: none; padding: 0.8rem; border-radius: 0.5rem; cursor: pointer; }
+.btn-automate { background-color: #3b82f6; color: white; font-weight: bold; border: none; padding: 0.8rem; border-radius: 0.5rem; cursor: pointer; }
+.btn-reset { background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.75rem; margin-top: 1rem; width: 100%; }
+
+/* 8. FullCalendar Style Adjustments */
+#calendar { height: 100% !important; }
+.fc-col-header-cell-cushion, .fc-daygrid-day-number { color: #f8fafc !important; text-decoration: none !important; }
+.fc-theme-standard td, .fc-theme-standard th { border: 1px solid #334155 !important; }
+
+/* 9. Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { background: #1e293b; padding: 2rem; border-radius: 1rem; width: 350px; border: 1px solid #475569; }
+.hidden { display: none; }
+/* 1. Make the text and background play nice */
+input[type="date"] {
+    background-color: #0f172a;
+    color: white;
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid #475569;
+    font-family: inherit;
+}
+
+/* 2. THE ICON FIX: Target the specific internal Chrome indicator */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* This flips the black icon to white */
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+/* 3. Ensure the text isn't black when you're typing */
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+    color: white !important;
+}
+/* Space out the Month title from the buttons */
+.fc-toolbar-title {
+    margin-left: 15px !important;
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: #f8fafc !important;
+}
+
+/* Make the Prev/Next buttons look like sleek icons */
+.fc-button-group {
+    gap: 5px;
+}
+
+.fc-prev-button, .fc-next-button {
+    background-color: #334155 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+}
+
+.fc-prev-button:hover, .fc-next-button:hover {
+    background-color: #475569 !important;
+}
+/* 1. Force everything in the toolbar to sit on one line */
+/* 1. Stack Title and Buttons vertically with perfect left alignment */
+.fc-header-toolbar {
+    display: flex !important;
+    flex-direction: column !important; /* Stacks them */
+    align-items: flex-start !important; /* Aligns both to the exact left edge */
+    gap: 8px !important; /* This is the "little space" you wanted */
+    margin-bottom: 1.5rem !important;
+    padding-left: 5px; /* Tiny adjustment to match the calendar grid line */
+}
+
+/* 2. Reset the Title */
+.fc-toolbar-title {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    color: #f8fafc !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* 3. Ensure the Button Group doesn't have hidden left margin */
+.fc-button-group {
+    margin-left: 0 !important; 
+    display: flex !important;
+    gap: 6px !important;
+}
+
+.fc-button-group button {
+    background-color: #334155 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 12px !important;
+}
+/* 1. Reset the card to be a simple container */
+.calendar-card {
+    height: 85vh;
+    background-color: #1e293b;
+    border-radius: 1.25rem;
+    border: 1px solid #334155;
+    padding: 1.5rem;
+    overflow: hidden; /* We let the calendar handle its own scroll */
+}
+
+/* 1. Force the container to handle the layout math */
+.fc-view-harness {
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+/* 2. THE CRITICAL FIX: Synchronize Table Layouts */
+.fc-col-header, 
+.fc-daygrid-body, 
+.fc-scrollgrid-sync-table {
+    width: 100% !important;
+    table-layout: fixed !important; /* Forces each of the 7 columns to be exactly 14.28% */
+    border-collapse: collapse !important;
+}
+
+/* 3. Remove the 'Gutter' FullCalendar adds for the scrollbar */
+.fc-scroller-harness {
+    margin-right: 0 !important;
+}
+
+.fc-scroller {
+    overflow-y: auto !important;
+    padding-right: 0 !important;
+}
+
+/* 4. Style the Scrollbar to be 'Overlay' style (Thin & Transparent) */
+.fc-scroller::-webkit-scrollbar {
+    width: 5px;
+    background-color: transparent;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+/* 5. Ensure the vertical borders align perfectly */
+.fc-theme-standard td, 
+.fc-theme-standard th {
+    border: 1px solid #334155 !important;
+}
+
+/* 6. Remove the tiny gap at the end of the header row */
+.fc-scrollgrid-section-header > td {
+    border-right: none !important;
+}
